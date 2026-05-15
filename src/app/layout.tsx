@@ -17,11 +17,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "OrderSign — Digital driver pickup logs",
-    template: "%s · OrderSign",
+    default: "ToraOrder — Digital driver pickup logs",
+    template: "%s · ToraOrder",
   },
   description:
-    "OrderSign replaces paper pickup sheets with a tablet kiosk, secure admin dashboard, and live Firestore sync for restaurants.",
+    "ToraOrder replaces paper pickup sheets with a tablet kiosk, secure admin dashboard, and live Firestore sync for restaurants.",
 };
 
 export default function RootLayout({

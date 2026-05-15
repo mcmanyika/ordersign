@@ -42,7 +42,7 @@ export function AdminLoginForm() {
     <div className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950 px-4 py-10">
       <Card className="w-full max-w-md border-zinc-800 bg-zinc-900/80 shadow-2xl shadow-emerald-900/30">
         <CardHeader>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-emerald-400">OrderSign</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-emerald-400">ToraOrder</p>
           <CardTitle className="text-2xl text-white">Admin sign in</CardTitle>
           <CardDescription className="text-zinc-400">
             Use the email + password configured in Firebase Authentication.
@@ -82,7 +82,7 @@ export function AdminLoginForm() {
             {loadingForm ? "Signing in…" : "Continue"}
           </Button>
           <p className="text-center text-sm text-zinc-400">
-            New to OrderSign?{" "}
+            New to ToraOrder?{" "}
             <Link className="font-semibold text-emerald-300 hover:text-emerald-200" href="/admin/signup">
               Create an admin account
             </Link>

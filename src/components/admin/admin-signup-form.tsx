@@ -123,7 +123,7 @@ export function AdminSignupForm() {
     <div className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950 px-4 py-10">
       <Card className="w-full max-w-md border-zinc-800 bg-zinc-900/80 shadow-2xl shadow-emerald-900/30">
         <CardHeader>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-emerald-400">OrderSign</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-emerald-400">ToraOrder</p>
           <CardTitle className="text-2xl text-white">Create admin account</CardTitle>
           <CardDescription className="text-zinc-400">
             You will be able to sign in to the dashboard immediately after registration.

@@ -14,7 +14,7 @@ export default function Home() {
       <div className="relative mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-6 py-10 lg:px-10">
         <header className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-300">OrderSign</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-300">ToraOrder</p>
             <p className="text-sm text-zinc-400">Restaurant-grade pickup logging</p>
           </div>
           <ThemeToggle className="text-white hover:bg-white/10" />

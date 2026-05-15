@@ -122,7 +122,7 @@ export function PickupLogsDashboard() {
         log.formattedTime,
       ]),
     });
-    downloadTextFile(`ordersign-pickups-${new Date().toISOString().slice(0, 10)}.csv`, csv);
+    downloadTextFile(`toraorder-pickups-${new Date().toISOString().slice(0, 10)}.csv`, csv);
   };
 
   return (

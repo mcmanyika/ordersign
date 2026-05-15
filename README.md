@@ -1,6 +1,6 @@
-# OrderSign
+# ToraOrder
 
-OrderSign is a production-oriented [Next.js](https://nextjs.org) App Router experience for restaurants that want to retire paper delivery pickup sheets. Drivers use a touch-first kiosk (or a QR-linked mobile flow) while managers operate a Firebase-authenticated admin console with live Firestore data, CSV export, analytics, and multi-store controls.
+ToraOrder is a production-oriented [Next.js](https://nextjs.org) App Router experience for restaurants that want to retire paper delivery pickup sheets. Drivers use a touch-first kiosk (or a QR-linked mobile flow) while managers operate a Firebase-authenticated admin console with live Firestore data, CSV export, analytics, and multi-store controls.
 
 ## Features
 
@@ -13,7 +13,7 @@ OrderSign is a production-oriented [Next.js](https://nextjs.org) App Router expe
 ```bash
 npm install
 cp .env.example .env.local
-# populate Firebase web config values
+# Add Firebase keys and optional NEXT_PUBLIC_APP_URL (production URL for QR codes)
 npm run dev
 ```
 
@@ -78,9 +78,8 @@ One document per admin; document ID = Firebase Auth **UID**. Self-service sign-u
 
 ## Vercel deployment
 
-1. Push the repository to GitHub/GitLab/Bitbucket.
-2. Import the project in [Vercel](https://vercel.com) and select the Next.js preset.
-3. Add the same `NEXT_PUBLIC_FIREBASE_*` variables from `.env.example` to the Vercel **Environment Variables** panel for Production + Preview.
+1. Import the project in [Vercel](https://vercel.com) and select the Next.js preset (connect your git provider in the Vercel dashboard).
+3. Add environment variables in Vercel (**Production** and **Preview** as needed): all `NEXT_PUBLIC_FIREBASE_*` values from `.env.example`, plus **`NEXT_PUBLIC_APP_URL`** set to your live site (e.g. `https://your-app.vercel.app`, no trailing slash). QR codes use this URL so printed codes keep working outside localhost.
 4. Update Firebase **Authentication → Authorized domains** to include your Vercel hostname (for example `your-app.vercel.app`).
 5. Deploy. After the first deploy, revisit Firestore indexes if the console surfaces any composite index URLs from query errors.
 

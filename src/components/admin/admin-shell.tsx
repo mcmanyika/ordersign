@@ -36,7 +36,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <aside className="hidden w-64 shrink-0 flex-col gap-6 rounded-2xl border border-zinc-200/80 bg-white/80 p-4 shadow-sm backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/70 lg:flex">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
-              OrderSign
+              ToraOrder
             </p>
             <p className="text-lg font-semibold text-zinc-900 dark:text-white">Admin</p>
           </div>

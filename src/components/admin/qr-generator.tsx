@@ -6,6 +6,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { getPublicSiteUrl } from "@/lib/site-url";
 import { listStores } from "@/services/stores";
 import type { Store } from "@/types/models";
 
@@ -33,9 +34,10 @@ export function QrGenerator() {
   const selectedStoreId = storeId || stores[0]?.id || "";
 
   const url = useMemo(() => {
-    if (typeof window === "undefined" || !selectedStoreId) return "";
-    const origin = window.location.origin;
-    return `${origin}/pickup?store=${encodeURIComponent(selectedStoreId)}`;
+    if (!selectedStoreId) return "";
+    const base = getPublicSiteUrl();
+    if (!base) return "";
+    return `${base}/pickup?store=${encodeURIComponent(selectedStoreId)}`;
   }, [selectedStoreId]);
 
   return (

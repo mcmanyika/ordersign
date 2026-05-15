@@ -172,7 +172,7 @@ export function PickupForm({ mode }: { mode: LayoutMode }) {
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
-              OrderSign
+              ToraOrder
             </p>
             <h1 className="text-3xl font-semibold text-zinc-900 dark:text-white">
               {mode === "kiosk" ? "Driver pickup" : "Log your pickup"}

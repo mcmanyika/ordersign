@@ -35,7 +35,7 @@ function AdminSettingsFormInner({ user }: { user: User }) {
       <Card>
         <CardHeader>
           <CardTitle>Admin profile</CardTitle>
-          <CardDescription>Update how your name appears across the OrderSign console.</CardDescription>
+          <CardDescription>Update how your name appears across the ToraOrder console.</CardDescription>
         </CardHeader>
         <div className="space-y-4">
           <div className="space-y-2">
