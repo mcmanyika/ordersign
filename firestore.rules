@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAnonymous() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    function isEmailUser() {
+      return signedIn() && !isAnonymous();
+    }
+
+    function isAdmin() {
+      return isEmailUser() && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid));
+    }
+
+    function adminSignupOpen() {
+      let cfgPath = /databases/$(database)/documents/siteConfig/app;
+      return !exists(cfgPath) || get(cfgPath).data.openAdminSignup == true;
+    }
+
+    function validPickup(data) {
+      return data.keys().hasAll([
+          'storeId',
+          'driverName',
+          'company',
+          'customerName',
+          'orderNumber',
+          'storeLocation',
+          'createdAt',
+          'formattedDate',
+          'formattedTime'
+        ])
+        && data.storeId is string
+        && data.driverName is string
+        && data.driverName.size() > 0
+        && data.driverName.size() < 120
+        && data.company is string
+        && data.company.size() < 80
+        && data.customerName is string
+        && data.customerName.size() > 0
+        && data.customerName.size() < 120
+        && data.orderNumber is string
+        && data.orderNumber.size() < 80
+        && data.storeLocation is string
+        && data.storeLocation.size() < 200
+        && data.formattedDate is string
+        && data.formattedTime is string
+        && data.createdAt is timestamp
+        && (!('signature' in data) || data.signature == null || (data.signature is string && data.signature.size() < 120000));
+    }
+
+    match /siteConfig/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /adminUsers/{uid} {
+      // Clients must be able to read their own marker doc for admin gating; rules use exists() on this path too.
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if isEmailUser()
+        && request.auth.uid == uid
+        && !exists(/databases/$(database)/documents/adminUsers/$(uid))
+        && adminSignupOpen()
+        && request.resource.data.keys().hasOnly(['role', 'createdAt'])
+        && request.resource.data.role == 'admin'
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /pickupLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if signedIn() && validPickup(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /stores/{storeId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
